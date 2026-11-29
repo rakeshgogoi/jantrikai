@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
 
-const EFFECTIVE_DATE = '12 November 2026';
+const EFFECTIVE_DATE = '29 November 2026';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Jantrik AI',
@@ -285,7 +285,9 @@ export default function PrivacyPage() {
               <Section id="processors" title="6. Third-party processors">
                 <p>
                   We rely on the following providers to deliver the Services.
-                  Each is bound by its own privacy and security commitments.
+                  Each is bound by its own privacy and security commitments,
+                  and we share your data only with providers that give it the
+                  same or equal protection as described in this policy.
                 </p>
                 <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200">
                   <table className="min-w-full divide-y divide-slate-200 text-sm">
