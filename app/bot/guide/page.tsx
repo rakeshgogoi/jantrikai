@@ -22,6 +22,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   Search,
+  Palette,
+  Newspaper,
 } from 'lucide-react';
 import GuideTOC, { type TocItem } from '@/components/GuideTOC';
 import FAQItem from '@/components/FAQItem';
@@ -31,12 +33,12 @@ const ACCENT = 'emerald' as const;
 export const metadata: Metadata = {
   title: 'Jantra Bot User Guide - Complete product documentation',
   description:
-    'The complete Jantra Bot user guide: Assistant and Play modes, 10 languages, voice input and spoken replies (Listen), image & document understanding, interactive follow-up buttons, Android app, commands, tips, use cases, FAQs, and technical specifications.',
+    'The complete Jantra Bot user guide: Assistant and Play modes, 10 languages plus Auto mode, voice input and spoken replies (Listen), creating and editing pictures, image & document understanding, live news, tap-to-use buttons, Android app, tips, use cases, FAQs, and technical specifications.',
   alternates: { canonical: '/bot/guide/' },
   openGraph: {
     title: 'Jantra Bot User Guide - Complete product documentation',
     description:
-      'Every mode, command, language, file type, and tip for using Jantra Bot inside WhatsApp - plus the Android app.',
+      'Every mode, button, language, file type, and tip for using Jantra Bot inside WhatsApp - plus the Android app.',
     url: '/bot/guide/',
     type: 'article',
   },
@@ -44,19 +46,19 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Jantra Bot User Guide',
     description:
-      'Every mode, command, language, file type, and tip for using Jantra Bot inside WhatsApp - plus the Android app.',
+      'Every mode, button, language, file type, and tip for using Jantra Bot inside WhatsApp - plus the Android app.',
   },
 };
 
 const toc: TocItem[] = [
   { n: 1, id: 'introduction', title: 'Introduction', sub: "What Jantra Bot is and who it's for" },
-  { n: 2, id: 'key-features', title: 'Key Features', sub: 'Nine core capabilities at a glance' },
+  { n: 2, id: 'key-features', title: 'Key Features', sub: 'Eleven core capabilities at a glance' },
   { n: 3, id: 'getting-started', title: 'Getting Started', sub: 'Up and running in 30 seconds' },
   { n: 4, id: 'modes', title: 'User Guide - Modes', sub: 'Assistant and Play explained' },
-  { n: 5, id: 'languages', title: 'Supported Languages', sub: '10 languages with scripts & codes' },
+  { n: 5, id: 'languages', title: 'Supported Languages', sub: '10 languages plus Auto mode' },
   { n: 6, id: 'voice', title: 'Voice & Listen', sub: 'Voice notes in, spoken replies out' },
-  { n: 7, id: 'images', title: 'Images, Documents & Chats', sub: 'Pictures, PDFs, DOCX, and chat exports' },
-  { n: 8, id: 'commands', title: 'Commands Reference', sub: 'Every slash command' },
+  { n: 7, id: 'images', title: 'Pictures, Documents & Chats', sub: 'Make pictures, read photos, PDFs and chat exports' },
+  { n: 8, id: 'buttons', title: 'Menus & Buttons', sub: 'Everything is one tap away' },
   { n: 9, id: 'tips', title: 'Tips & Tricks', sub: 'Power-user advice' },
   { n: 10, id: 'use-cases', title: 'Use Cases', sub: 'Real-world scenarios' },
   { n: 11, id: 'faqs', title: 'FAQs', sub: 'Frequently asked questions' },
@@ -91,7 +93,7 @@ const audiences = [
   {
     label: 'Regional language users',
     body:
-      'Ask in Assamese, Kannada, Bengali, Tamil, Hindi, Odia, or Malayalam - or mix scripts freely. Replies come back in your chosen tongue.',
+      'Ask in Assamese, Kannada, Bengali, Tamil, Hindi, Odia, or Malayalam - or mix scripts freely. Replies come back in your chosen tongue - or pick Auto and the bot answers in whatever language you write.',
   },
   {
     label: 'Voice-first users',
@@ -111,7 +113,7 @@ const features = [
     icon: Languages,
     title: '10 Languages',
     body:
-      'Supports Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English, Punjabi and Nepali. Type in the native script or in English letters - replies always come in your chosen language. Switch anytime with /lang.',
+      'Supports Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English, Punjabi and Nepali. Type in the native script or in English letters. Pick 🌐 Auto and the bot replies in whatever language you write - always in that language\'s own script. Switch anytime: tap 🏠 Main Menu → 🌐 Change Language.',
   },
   {
     icon: CheckCircle2,
@@ -123,7 +125,7 @@ const features = [
     icon: Layers,
     title: 'Context-Aware Memory',
     body:
-      'Jantra Bot remembers your recent conversation in Assistant mode so follow-up questions always make sense, just like talking to a person. Clear it any time with /clear_history.',
+      'Jantra Bot remembers your recent conversation in Assistant mode so follow-up questions always make sense, just like talking to a person. Clear it any time: tap 🏠 Main Menu → 🗑️ Clear Chat History.',
   },
   {
     icon: Mic,
@@ -144,10 +146,22 @@ const features = [
       "Send any photo - food, documents, street signs, plants, artwork - and Jantra Bot describes what it sees, in your language, powered by Google Gemini's vision AI. You can also ask follow-up questions about an image you just sent.",
   },
   {
+    icon: Palette,
+    title: 'Create & Edit Pictures',
+    body:
+      'Ask for a birthday card, a festival greeting, a shop poster, a logo or any picture - Jantra Bot makes it straight away, with your names and wishes written on it. Send a photo and ask for changes ("make the background blue", "remove the text at the top"). Up to 10 pictures a day.',
+  },
+  {
+    icon: Newspaper,
+    title: 'Live News & Answers',
+    body:
+      'Ask about today\'s news, prices, results or anything recent - Jantra Bot searches the web first and gives you specific, dated headlines instead of a vague summary.',
+  },
+  {
     icon: FileText,
     title: 'Files & Chat Exports',
     body:
-      'Send a PDF, DOCX, or TXT file and Jantra Bot opens a quick picker: Summarize or Find in file. Send a WhatsApp chat export (ZIP) and summarize the whole chat - or from a specific date onward.',
+      'Send a PDF, Word, PowerPoint or text file and Jantra Bot opens a quick picker: Summarize or Find in file - then keep asking follow-up questions about it for an hour. Send a WhatsApp chat export (ZIP) and summarize the whole chat - or from a specific date onward.',
   },
   {
     icon: BookOpen,
@@ -171,12 +185,12 @@ const gettingStarted = [
   {
     step: 'Step 3',
     title: 'Choose your language',
-    body: 'Jantra Bot will greet you and ask you to pick your preferred language from a menu of 10 options.',
+    body: 'Jantra Bot will greet you and ask you to pick your language from a menu - one of 10 languages, or 🌐 Auto to have it reply in whatever language you write.',
   },
   {
     step: 'Step 4',
     title: 'Want a game? (optional)',
-    body: 'Type /play for quizzes, riddles and word games. Everything else - questions, translations and word meanings - works straight away in the default Assistant mode.',
+    body: 'Tap 🏠 Main Menu → 🎮 Play Games for quizzes, riddles and word games. Everything else - questions, translations and word meanings - works straight away in the default Assistant mode.',
   },
   {
     step: 'Step 5',
@@ -198,6 +212,8 @@ const modes = [
       '"Translate to English: মই কালি স্কুললৈ নাযাওঁ"',
       '"What does serendipity mean?"',
       '"thank you k Hindi t ki koi?"',
+      '"What is the latest news in Assam today?"',
+      '"Make a birthday card for my sister Nitu"',
     ],
     tip: 'Tip: Name the language you want a translation in ("to Tamil", "in Hindi"). If you don\'t, Jantra Bot translates into your chosen language.',
   },
@@ -259,7 +275,7 @@ const imageSteps = [
   { n: 1, title: 'Attach', body: 'Attach and send any photo from your camera roll, or take a new one - JPEG, PNG, and WEBP are all accepted.' },
   { n: 2, title: 'Pick an action', body: 'Jantra Bot replies with a 3-button picker: Read text · Describe · Ask about this. Pick one and the bot does just that.' },
   { n: 3, title: 'Analyse', body: "Google Gemini's vision AI reads the image for the action you chose - OCR, description, or your custom question." },
-  { n: 4, title: 'Reply (and follow up)', body: 'You get the answer in your chosen language. For the next 10 minutes you can send a follow-up question about the same image without re-sending it.' },
+  { n: 4, title: 'Reply (and follow up)', body: 'You get the answer in your chosen language. For the next 60 minutes you can send follow-up questions about the same image without re-sending it - each question restarts the timer.' },
 ];
 
 const imageTypes = [
@@ -275,13 +291,22 @@ const imageTypes = [
   { type: 'Fashion', examples: 'Clothing, accessories, styles' },
 ];
 
+const createExamples = [
+  { type: 'Greeting cards', examples: 'Birthday, wedding, Bihu, Diwali, Eid - with names and wishes written on' },
+  { type: 'Posters & banners', examples: 'Shop sales, events, notices, service-centre banners' },
+  { type: 'Logos & menu cards', examples: 'A logo for your shop, a menu card for your café' },
+  { type: 'Any picture', examples: 'A view of your town, a cartoon, a wallpaper, a story illustration' },
+  { type: 'Edit your photo', examples: '"Make the sky brighter", "remove the text at the top", "change it to night"' },
+  { type: 'Then ask for changes', examples: '"Make the text bigger", "use red and gold", "add our address"' },
+];
+
 const fileFlows = [
   {
-    kind: 'Documents (PDF, DOCX, DOC, TXT)',
+    kind: 'Documents (PDF, DOCX, DOC, PPTX, TXT)',
     icon: FileText,
     actions: 'Summarize · Find in file · Cancel',
     body:
-      'Attach a PDF, Word doc or text file in WhatsApp. Jantra Bot opens a 3-button picker - Summarize gives you the key points in your language; Find in file lets you type a question and the bot answers using the file as the source.',
+      'Attach a PDF, Word doc, PowerPoint or text file in WhatsApp. Jantra Bot opens a 3-button picker - Summarize gives you the key points in your language; Find in file lets you type a question and the bot answers using the file as the source.',
   },
   {
     kind: 'WhatsApp chat exports (ZIP)',
@@ -292,17 +317,17 @@ const fileFlows = [
   },
 ];
 
-const commands = [
-  { cmd: '/menu or *', does: 'Opens the main menu with all available actions.' },
-  { cmd: '/mode', does: 'Switch between Assistant and Play mode.' },
-  { cmd: '/play', does: 'Start Play mode - quizzes, riddles and word games.' },
-  { cmd: '/lang', does: 'Change your preferred language from the 10 supported options.' },
-  { cmd: '/status', does: 'Show your current settings: language, mode, and recent activity.' },
-  { cmd: '/help', does: 'Show a quick help summary and the available commands.' },
-  { cmd: '/clear_history', does: 'Clear your Assistant-mode conversation history (asks you to confirm first).' },
-  { cmd: 'change mode', does: 'Natural-language alternative to /mode.' },
-  { cmd: 'change language', does: 'Natural-language alternative to /lang.' },
-];
+const buttons = [
+  { btn: '🏠 Main Menu', does: 'Shown under replies. Opens the main menu with every option below.' },
+  { btn: '🌐 Change Language', does: 'Pick one of 10 languages, or 🌐 Auto to reply in whatever language you write.' },
+  { btn: '⚙️ Change Mode', does: 'Switch between Assistant and Play mode.' },
+  { btn: '🎮 Play Games', does: 'Quizzes, riddles, word games and Hangman - with 💡 Clue, 💡 Hint and 🛑 Quit buttons while you play.' },
+  { btn: '📌 My Current Settings', does: 'Shows your current language and mode.' },
+  { btn: '🗑️ Clear Chat History', does: 'Clears your Assistant-mode conversation (asks you to confirm with a tap first).' },
+  { btn: '❓ Help', does: 'A short guide to what Jantra Bot can do.' },
+  { btn: '🔊 Listen', does: 'Hear the reply read aloud in your language.' },
+  { btn: 'Follow-up buttons', does: 'Suggested next questions under answers - tap one instead of typing it.' },
+]
 
 const tips = [
   {
@@ -323,7 +348,7 @@ const tips = [
   },
   {
     title: 'Ask about a photo you just sent',
-    body: 'After sending an image, you have a 10-minute window to ask follow-up questions about it ("what does the sign say?", "is this safe to eat?") without re-sending the picture.',
+    body: 'After sending an image or file, you have 60 minutes to ask follow-up questions about it ("what does the sign say?", "is this safe to eat?") without re-sending the picture.',
   },
   {
     title: 'Summarise a long WhatsApp chat',
@@ -334,8 +359,12 @@ const tips = [
     body: 'Questions about today&apos;s date, recent events, or facts route through Google so you get an up-to-date answer, not a stale model guess.',
   },
   {
+    title: 'Make a card in seconds',
+    body: '"Make a Bihu greeting card for my family", "Design a poster for my shop - 20% off this week" - you get the picture straight away. Then ask for changes: "make the text bigger", "use red and gold".',
+  },
+  {
     title: 'Mix languages freely',
-    body: "You don't have to type in your set language. Ask in English even when your language is set to Kannada - the bot will reply in Kannada regardless.",
+    body: "You don't have to type in your set language. Ask in English even when your language is set to Kannada - the bot will reply in Kannada regardless. Or pick 🌐 Auto to get replies in the language of each message.",
   },
   {
     title: 'Follow-up questions',
@@ -346,8 +375,8 @@ const tips = [
     body: 'Take a photo of a sign, menu, or document and tap "Read text" in the picker to get the text extracted, then ask for a translation.',
   },
   {
-    title: 'Use /status to check your setup',
-    body: 'If something seems off, type /status to see your current language and mode at a glance.',
+    title: 'Check your setup with one tap',
+    body: 'If something seems off, tap 🏠 Main Menu → 📌 My Current Settings to see your current language and mode at a glance.',
   },
   {
     title: 'Type in English letters if it is easier',
@@ -371,22 +400,26 @@ const useCases = [
   { scenario: 'Professional writing help', help: 'Draft formal emails, summarise documents, or suggest phrasing for tricky situations in any supported language.' },
   { scenario: 'Helping kids learn', help: "Parents can ask for children's stories, rhymes, or simple explanations in the languages kids are comfortable with." },
   { scenario: 'Cooking companion', help: 'Send a photo of ingredients and ask "What can I cook with these?" or request recipes in your regional language.' },
+  { scenario: 'Small shop owner', help: 'Ask for a festival sale poster or a menu card with your shop name - ready to share on WhatsApp in seconds.' },
+  { scenario: 'Family occasions', help: 'Make a birthday, wedding or Bihu greeting card with the person\'s name written on it, in your language.' },
   { scenario: 'Rural & semi-urban users', help: 'Ask farming questions, scheme queries, or health questions in your native language without needing English.' },
 ];
 
 const faqs = [
   { q: 'Is Jantra Bot free to use?', a: 'Yes, Jantra Bot is currently free during the beta period. Standard WhatsApp data charges from your network provider may apply.' },
   { q: 'Do I need to create an account?', a: 'No. There are no accounts, logins, or passwords. Your WhatsApp number is your identity.' },
-  { q: 'Does the bot store my conversations?', a: 'Jantra Bot stores recent conversation in Assistant mode so follow-up questions work. You can clear it any time with /clear_history. Images, documents, and voice recordings are not stored after processing; the file cache clears after 10 minutes.' },
+  { q: 'Does the bot store my conversations?', a: 'Jantra Bot stores recent conversation in Assistant mode so follow-up questions work. You can clear it any time: tap 🏠 Main Menu → 🗑️ Clear Chat History. Images, documents, and voice recordings are not stored after processing; the file cache clears after 60 minutes.' },
   { q: 'Is there a Jantra Bot app?', a: 'You do not need an app - WhatsApp is enough. But a native Android app is available on Google Play if you prefer a dedicated space, and an iPhone app is currently in review on the App Store. Everything the bot does on WhatsApp works the same in the app.' },
   { q: 'Can I use Jantra Bot on WhatsApp Web?', a: 'Yes - Jantra Bot works wherever WhatsApp works: mobile WhatsApp, WhatsApp Web, WhatsApp Desktop, and the Jantra Bot companion app on Android.' },
   { q: "What if the bot doesn't understand my voice note?", a: 'Try recording in a quieter environment or speak more clearly. If the problem persists, type your question instead.' },
   { q: 'Can I hear answers read out loud?', a: 'Yes. Every reply has a 🔊 Listen button - tap it to play the answer as audio. Assamese uses ElevenLabs for a natural voice; other languages use Sarvam AI text-to-speech.' },
-  { q: 'What kinds of files can I send?', a: 'Photos (JPEG, PNG, WEBP), documents (PDF, DOCX, DOC, TXT), and WhatsApp chat exports (ZIP). The bot opens a quick picker for each file so you choose the action - Summarize, Find in file, Read text, Describe, or Ask about this.' },
-  { q: 'Can I use multiple languages in one session?', a: "You can ask in any language, but the bot's replies will be in your currently set language. Use /lang to change it at any time." },
+  { q: 'What kinds of files can I send?', a: 'Photos (JPEG, PNG, WEBP), documents (PDF, DOCX, DOC, PPTX, TXT), and WhatsApp chat exports (ZIP). The bot opens a quick picker for each file so you choose the action - Summarize, Find in file, Read text, Describe, or Ask about this.' },
+  { q: 'Can I use multiple languages in one session?', a: "Yes. Pick 🌐 Auto in the language menu and the bot replies in whatever language each message is in. With a fixed language, you can ask in any language and the reply comes in your set language. Change it any time: tap 🏠 Main Menu → 🌐 Change Language." },
+  { q: 'Can Jantra Bot make pictures?', a: 'Yes. Ask for a card, poster, logo or any picture and it is made straight away; send a photo and ask for changes to edit it. Up to 10 pictures a day. It will not make fake payment or earnings screenshots, fake receipts or documents, or harmful or explicit images.' },
+  { q: 'Do I need to type commands?', a: 'No. Everything works with taps - tap 🏠 Main Menu under any reply to change language or mode, play games, see your settings or clear your chat.' },
   { q: 'Can I type my language in English letters?', a: 'Yes. You can write in the native script or in English letters (romanised) - for example "ajir botor kenekua". Jantra Bot understands both and always replies in your chosen language.' },
   { q: 'Is there a message limit?', a: 'There is no strict daily limit for regular usage. Extremely high-volume usage may be rate-limited automatically.' },
-  { q: 'What AI powers Jantra Bot?', a: 'Sarvam AI (built for Indian languages) handles most chat replies and voice transcription. Google Gemini powers live information with web search, translations, image and document understanding, and games. ElevenLabs provides the natural Assamese voice for spoken replies.' },
+  { q: 'What AI powers Jantra Bot?', a: 'Sarvam AI (built for Indian languages) handles most chat replies and voice transcription. Google Gemini powers live information with web search, translations, creating and editing pictures, image and document understanding, and games. ElevenLabs provides the natural Assamese voice for spoken replies.' },
   { q: 'Can businesses use Jantra Bot?', a: 'Jantra Bot is built for individuals. For business or institutional deployments, contact Coding Ryder directly.' },
   { q: 'How do I give feedback?', a: 'Email connect@codingryder.com - Rakesh personally reads every message. You can also use the feedback form at codingryder.com.' },
 ];
@@ -396,17 +429,18 @@ const specs = [
   { k: 'AI / Language Models', v: 'Sarvam AI sarvam-105b (most chat replies) · Google Gemini 2.5 Flash (live info with web search, translations, images, documents, games)' },
   { k: 'Voice Transcription', v: 'Sarvam AI - saarika:v2.5 + saaras:v3 (Assamese)' },
   { k: 'Text-to-Speech (🔊 Listen)', v: 'ElevenLabs (Assamese - eleven_v4_turbo) · Sarvam AI Bulbul (other languages)' },
-  { k: 'Factual / Date Queries', v: 'Routed to Google Search for up-to-date answers' },
+  { k: 'Factual / Date / News Queries', v: 'Routed to Google Search for up-to-date, dated answers' },
   { k: 'Backend Framework', v: 'Python · FastAPI · Uvicorn (async)' },
   { k: 'Database', v: 'PostgreSQL on Supabase (cloud-hosted)' },
   { k: 'Hosting', v: 'Render (cloud deployment, always-on)' },
   { k: 'Language Detection', v: 'langdetect library + Sarvam language-code enforcement' },
-  { k: 'Supported Formats', v: 'Text · Voice notes · Images (JPEG, PNG, WEBP) · PDF, DOCX, DOC, TXT · WhatsApp chat exports (ZIP)' },
-  { k: 'File Picker', v: '3-button action picker per file; 10-minute follow-up window; files not persisted' },
+  { k: 'Supported Formats', v: 'Text · Voice notes · Images (JPEG, PNG, WEBP) · PDF, DOCX, DOC, PPTX, TXT · WhatsApp chat exports (ZIP)' },
+  { k: 'Picture Creation', v: 'Create & edit pictures, cards, posters and logos · 10 per user per day · fake payment proofs and harmful images refused' },
+  { k: 'File Picker', v: '3-button action picker per file; 60-minute follow-up window (restarts on each question); files not persisted' },
   { k: 'Reply Formatting', v: 'Model Markdown converted to WhatsApp formatting (bold, lists, code blocks); long code sent in parts' },
   { k: 'Context Window', v: 'Last 60 minutes of conversation per user (Assistant mode)' },
   { k: 'Modes', v: 'Assistant (incl. translations & word meanings) · Play' },
-  { k: 'Languages Supported', v: '10 total · Voice input in 8 (Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English) · Text-only: Punjabi, Nepali' },
+  { k: 'Languages Supported', v: '10 total + 🌐 Auto (replies in the language you write) · Voice input in 8 (Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English) · Text-only: Punjabi, Nepali' },
   { k: 'Mobile Apps', v: 'Android: live on Google Play (com.codingryder.jantrabot) · iOS: in App Store review' },
   { k: 'Current Status', v: 'Beta - actively developed by Coding Ryder' },
 ];
@@ -424,8 +458,8 @@ export default function JantraBotGuidePage() {
             </span>
             <h1 className="heading-display mt-5">Jantra Bot - User Guide</h1>
             <p className="prose-lead mt-5">
-              Your multilingual AI assistant on WhatsApp. Answers anything · 10 languages ·
-              Voice & image · No downloads.
+              Your multilingual AI assistant on WhatsApp. Answers anything · 10 languages + Auto ·
+              Voice, pictures & files · No downloads.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a href="https://bot.jantrikai.com" className="btn-primary">
@@ -582,8 +616,7 @@ export default function JantraBotGuidePage() {
               <SectionHeading n={4} title="User Guide - Modes" icon={Terminal} />
               <p className="mt-6 text-base text-slate-700">
                 Jantra Bot has two modes. Assistant handles everything you type - questions,
-                translations and word meanings - and Play is for games. Switch any time by typing{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm">/mode</code>.
+                translations and word meanings - and Play is for games. Switch any time: tap 🏠 Main Menu → ⚙️ Change Mode.
               </p>
 
               <div className="mt-8 space-y-5">
@@ -654,8 +687,13 @@ export default function JantraBotGuidePage() {
                 </table>
               </div>
               <p className="mt-4 text-sm text-slate-600">
-                To switch language, type <code className="rounded bg-slate-100 px-1.5 py-0.5">/lang</code> or
-                say "change language" - an interactive menu will appear with all 10 options.
+                Prefer not to choose? Pick <strong>🌐 Auto (Your Language)</strong> and Jantra Bot replies
+                in whatever language you write - even if you type it in English letters, the reply comes
+                in that language&apos;s own script, so 🔊 Listen sounds natural.
+              </p>
+              <p className="mt-3 text-sm text-slate-600">
+                To switch language, tap 🏠 Main Menu → 🌐 Change Language - a menu appears with all
+                options.
               </p>
             </section>
 
@@ -712,14 +750,34 @@ export default function JantraBotGuidePage() {
 
             {/* Section 7 — Images, Documents & Chats */}
             <section id="images" className="scroll-mt-24">
-              <SectionHeading n={7} title="Images, Documents & Chats" icon={ImageIcon} />
+              <SectionHeading n={7} title="Pictures, Documents & Chats" icon={ImageIcon} />
               <p className="mt-6 text-base text-slate-700">
-                Jantra Bot reads anything you can send in WhatsApp - photos, PDFs, Word docs, text
-                files, even full WhatsApp chat exports. For every file it opens a small 3-button
-                picker so you tell it exactly what you want done.
+                Jantra Bot makes pictures for you, and reads anything you can send in WhatsApp -
+                photos, PDFs, Word and PowerPoint files, text files, even full WhatsApp chat exports.
+                For every file it opens a small 3-button picker so you tell it exactly what you want
+                done.
               </p>
 
-              <h3 className="mt-8 text-lg font-bold text-slate-900">Images - how it works</h3>
+              <h3 className="mt-8 text-lg font-bold text-slate-900">Create & edit pictures</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-700">
+                Just ask in plain words, in any language. Jantra Bot picks a beautiful design itself
+                and sends the picture straight away - then you can ask for any change.
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {createExamples.map((row) => (
+                  <div key={row.type} className="rounded-xl border border-slate-200 bg-white p-4">
+                    <p className="text-sm font-semibold text-emerald-700">{row.type}</p>
+                    <p className="mt-1 text-sm text-slate-700">{row.examples}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-sm leading-6 text-slate-600">
+                Up to 10 pictures a day per person. For everyone&apos;s safety, Jantra Bot won&apos;t
+                make fake payment, transfer or earnings screenshots and receipts, fake documents, or
+                harmful or explicit images.
+              </p>
+
+              <h3 className="mt-10 text-lg font-bold text-slate-900">Reading photos - how it works</h3>
               <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {imageSteps.map((s) => (
                   <li
@@ -749,9 +807,9 @@ export default function JantraBotGuidePage() {
 
               <h3 className="mt-10 text-lg font-bold text-slate-900">Documents & chat exports</h3>
               <p className="mt-3 text-sm leading-6 text-slate-700">
-                Send a file and the bot opens an action picker. Your pick, and any follow-up
-                question, stays live for 10 minutes - after that the file is forgotten and you can
-                re-send if you need it again.
+                Send a file and the bot opens an action picker. After that you can keep asking
+                questions about the file for 60 minutes - each question restarts the timer. After
+                that the file is forgotten, and the bot tells you to re-send it if you need it again.
               </p>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {fileFlows.map((f) => (
@@ -774,31 +832,31 @@ export default function JantraBotGuidePage() {
               <Callout kind="note" title="Privacy">
                 Images and files are sent to Google Gemini for analysis and are not stored by
                 Jantra Bot after processing. Only the text answer stays in your conversation
-                history, and the file cache clears after 10 minutes.
+                history, and the file cache clears after 60 minutes.
               </Callout>
             </section>
 
-            {/* Section 8 — Commands */}
-            <section id="commands" className="scroll-mt-24">
-              <SectionHeading n={8} title="Commands Reference" icon={Terminal} />
+            {/* Section 8 — Menus & Buttons */}
+            <section id="buttons" className="scroll-mt-24">
+              <SectionHeading n={8} title="Menus & Buttons" icon={Terminal} />
               <p className="mt-6 text-base text-slate-700">
-                Type any of these commands at any time - they work in all modes and languages.
+                You never need to type a command. Everything in Jantra Bot is a tap away - tap{' '}
+                <span className="whitespace-nowrap">🏠 Main Menu</span> under any reply to see all
+                options. They work in all modes and languages.
               </p>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
                 <table className="min-w-full divide-y divide-slate-200 text-sm">
                   <thead className="bg-emerald-50">
                     <tr>
-                      <th className="px-4 py-3 text-left font-semibold text-emerald-900">Command</th>
+                      <th className="px-4 py-3 text-left font-semibold text-emerald-900">Button</th>
                       <th className="px-4 py-3 text-left font-semibold text-emerald-900">What it does</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">
-                    {commands.map((c) => (
-                      <tr key={c.cmd} className="hover:bg-emerald-50/40">
-                        <td className="whitespace-nowrap px-4 py-3 align-top">
-                          <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{c.cmd}</code>
-                        </td>
-                        <td className="px-4 py-3 text-slate-700">{c.does}</td>
+                    {buttons.map((b) => (
+                      <tr key={b.btn} className="hover:bg-emerald-50/40">
+                        <td className="whitespace-nowrap px-4 py-3 align-top font-medium text-slate-900">{b.btn}</td>
+                        <td className="px-4 py-3 text-slate-700">{b.does}</td>
                       </tr>
                     ))}
                   </tbody>
