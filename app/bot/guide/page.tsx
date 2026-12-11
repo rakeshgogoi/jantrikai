@@ -113,7 +113,7 @@ const features = [
     icon: Languages,
     title: '10 Languages',
     body:
-      'Supports Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English, Punjabi and Nepali. Type in the native script or in English letters. Pick 🌐 Auto and the bot replies in whatever language you write - always in that language\'s own script. Switch anytime: tap 🏠 Main Menu → 🌐 Change Language.',
+      'Supports Assamese, Kannada, Hindi, Bengali, Tamil, Odia, Malayalam, English, Punjabi and Nepali. Type in the native script or in English letters. By default (🌐 Auto) the bot replies in whatever language you write - always in that language\'s own script. Want a fixed language? Tap 🌐 Set Reply Language under any reply.',
   },
   {
     icon: CheckCircle2,
@@ -184,8 +184,8 @@ const gettingStarted = [
   },
   {
     step: 'Step 3',
-    title: 'Choose your language',
-    body: 'Jantra Bot will greet you and ask you to pick your language from a menu - one of 10 languages, or 🌐 Auto to have it reply in whatever language you write.',
+    title: 'Just say hi - in any language',
+    body: 'Jantra Bot first shows a one-line notice of our Terms and Privacy Policy (continuing means you agree and are 18 or older), then welcomes you and replies in whatever language you write (🌐 Auto). Want a fixed reply language? Tap 🌐 Set Reply Language under any reply.',
   },
   {
     step: 'Step 4',
@@ -319,7 +319,7 @@ const fileFlows = [
 
 const buttons = [
   { btn: '🏠 Main Menu', does: 'Shown under replies. Opens the main menu with every option below.' },
-  { btn: '🌐 Change Language', does: 'Pick one of 10 languages, or 🌐 Auto to reply in whatever language you write.' },
+  { btn: '🌐 Set Reply Language', does: 'Shown under every reply. Pick one of 10 languages, or 🌐 Auto (the default) to reply in whatever language you write.' },
   { btn: '⚙️ Change Mode', does: 'Switch between Assistant and Play mode.' },
   { btn: '🎮 Play Games', does: 'Quizzes, riddles, word games and Hangman - with 💡 Clue, 💡 Hint and 🛑 Quit buttons while you play.' },
   { btn: '📌 My Current Settings', does: 'Shows your current language and mode.' },
@@ -414,7 +414,7 @@ const faqs = [
   { q: "What if the bot doesn't understand my voice note?", a: 'Try recording in a quieter environment or speak more clearly. If the problem persists, type your question instead.' },
   { q: 'Can I hear answers read out loud?', a: 'Yes. Every reply has a 🔊 Listen button - tap it to play the answer as audio. Assamese uses ElevenLabs for a natural voice; other languages use Sarvam AI text-to-speech.' },
   { q: 'What kinds of files can I send?', a: 'Photos (JPEG, PNG, WEBP), documents (PDF, DOCX, DOC, PPTX, TXT), and WhatsApp chat exports (ZIP). The bot opens a quick picker for each file so you choose the action - Summarize, Find in file, Read text, Describe, or Ask about this.' },
-  { q: 'Can I use multiple languages in one session?', a: "Yes. Pick 🌐 Auto in the language menu and the bot replies in whatever language each message is in. With a fixed language, you can ask in any language and the reply comes in your set language. Change it any time: tap 🏠 Main Menu → 🌐 Change Language." },
+  { q: 'Can I use multiple languages in one session?', a: "Yes. By default (🌐 Auto) the bot replies in whatever language each message is in. If you set a fixed language, you can still ask in any language and the reply comes in your set language. Change it any time: tap 🌐 Set Reply Language under any reply." },
   { q: 'Can Jantra Bot make pictures?', a: 'Yes. Ask for a card, poster, logo or any picture and it is made straight away; send a photo and ask for changes to edit it. Up to 10 pictures a day. It will not make fake payment or earnings screenshots, fake receipts or documents, or harmful or explicit images.' },
   { q: 'Do I need to type commands?', a: 'No. Everything works with taps - tap 🏠 Main Menu under any reply to change language or mode, play games, see your settings or clear your chat.' },
   { q: 'Can I type my language in English letters?', a: 'Yes. You can write in the native script or in English letters (romanised) - for example "ajir botor kenekua". Jantra Bot understands both and always replies in your chosen language.' },
@@ -687,12 +687,12 @@ export default function JantraBotGuidePage() {
                 </table>
               </div>
               <p className="mt-4 text-sm text-slate-600">
-                Prefer not to choose? Pick <strong>🌐 Auto (Your Language)</strong> and Jantra Bot replies
+                New users start in <strong>🌐 Auto (Your Language)</strong>: Jantra Bot replies
                 in whatever language you write - even if you type it in English letters, the reply comes
                 in that language&apos;s own script, so 🔊 Listen sounds natural.
               </p>
               <p className="mt-3 text-sm text-slate-600">
-                To switch language, tap 🏠 Main Menu → 🌐 Change Language - a menu appears with all
+                To pick a fixed language, tap 🌐 Set Reply Language under any reply - a menu appears with all
                 options.
               </p>
             </section>

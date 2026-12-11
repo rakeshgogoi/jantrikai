@@ -105,10 +105,11 @@ export default function TermsPage() {
                 <p className="mt-3">
                   On <strong>Jantra Bot</strong> and{' '}
                   <strong>Jantra World</strong> (WhatsApp), we show you a short
-                  notice of these terms in the chat. You accept them by
-                  choosing a language when you first message Jantra Bot, or by
-                  continuing to use the Service after the notice is shown. We
-                  keep a record of the version you accepted and when.
+                  notice of these terms in the chat - with your very first
+                  message, or the next time you message us after these terms
+                  change. You accept them by continuing to use the Service after
+                  the notice is shown. We keep a record of the version you
+                  accepted and when.
                 </p>
               </Section>
 

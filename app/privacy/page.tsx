@@ -197,9 +197,8 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Consent record (Bot/World)</strong> - which version
-                    of our Terms and this policy you accepted, when, and how
-                    (choosing a language at sign-up, or continuing after the
-                    in-chat notice).
+                    of our Terms and this policy you accepted and when (by
+                    continuing to use the Service after the in-chat notice).
                   </li>
                   <li>
                     <strong>Your inputs</strong> - text messages, voice notes
